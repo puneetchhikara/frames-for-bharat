@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "001-chandra",
+  "title": "Chandra",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "preview": "preview.webp",
+  "description": "Snow falls as ash rises around Shiva. Move your pointer to shift the scene, or tune the particles, mist and crescent light.",
+  "tags": ["Parallax", "Snow", "Ash", "Clock"],
+  "aspect": "16:9",
+  "credits": "Artwork created with Midjourney. Animation and controls developed with AI assistance.",
+  "files": ["index.html", "preview.webp", "assets/chandra.webp", "assets/scene.js", "assets/city.js", "assets/particles.js", "assets/source.js", "project.json"],
+  "inlineImage": "assets/chandra.webp"
+}

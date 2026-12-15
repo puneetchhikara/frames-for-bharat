@@ -1,0 +1,9 @@
+{
+  "name": "frames-from-bharat",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-catalog.mjs",
+    "package": "node scripts/package-release.mjs",
+    "start": "node scripts/serve.mjs"
+  }
+}

@@ -1,0 +1,15 @@
+dist/
+_site/
+node_modules/
+*.zip
+*.png
+*.psd
+*.psb
+*.tif*
+*.mp4
+*.mov
+*.log
+*.env
+raw/
+.DS_Store
+Thumbs.db

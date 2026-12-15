@@ -1,0 +1,54 @@
+import {catalog,site,github} from './catalog.mjs'
+import fs from 'node:fs'
+const items=catalog()
+const out='_site/'
+fs.rmSync(out,{recursive:true,force:true})
+function put(f,b){fs.mkdirSync(out+f.slice(0,f.lastIndexOf('/')+1),{recursive:true});fs.writeFileSync(out+f,b)}
+const json=JSON.stringify({github,items},null,2)+'\n'
+fs.writeFileSync('catalog.json',json)
+put('catalog.json',json)
+for(const f of ['index.html','media/chandra.jpg','shared/mark.svg','shared/overlay.js','shared/archive.css','shared/gallery.js'])put(f,fs.readFileSync(f))
+let readme=`# Frames from Bharat
+
+A numbered collection of interactive live wallpapers inspired by Indian mythology. Each frame is a small web project you can explore in a browser or keep offline.
+
+**[Open the gallery](${site})** · [All releases](${github}/releases)
+
+`
+for(const m of items){
+ for(const f of [...m.files,'manifest.json']){
+  let data=fs.readFileSync(m.dir+f)
+  if(f===m.entry)data=data.toString().replace('<!-- browser-tools -->','<script src="../../shared/overlay.js"></script>')
+  put(m.dir+f,data)
+ }
+ const demo=site+m.dir
+ const animation='media/'+m.id+'.gif'
+ const cover=fs.existsSync(animation)?animation:m.dir+m.preview
+ readme+=`## ${m.id.slice(0,3)} / ${m.title}
+
+[![${m.title} live wallpaper](${cover})](${demo})
+
+${m.description}
+
+**[Live preview](${demo})** · **[Download offline ZIP](${m.download||'RELEASE_PENDING'})**
+
+_${m.credits}_
+
+`
+}
+readme+=`## Use a frame
+
+- **Browser** — Open the live preview and choose **Effects**. For offline playback, extract the release ZIP and open \`index.html\`.
+- **Windows** — Drag the release ZIP into [Lively Wallpaper](https://www.rocksdanister.com/lively/) and select it.
+- **macOS (experimental)** — Extract the ZIP and open the local site in [Plash](https://sindresorhus.com/plash). Use Browsing Mode for interaction.
+
+Use the numbered ZIP in Releases for a single wallpaper. GitHub’s Source code download contains the repository.
+
+## Development
+
+Run \`npm start\` with Node 22+ and Python 3.10+. No package installation is needed.
+
+[Build and release instructions](CONTRIBUTING.md)
+`
+fs.writeFileSync('README.md',readme)
+console.log(items.length+' cartridge(s) built.',github||'Local preview only. Configure GITHUB_REPOSITORY before publishing.')

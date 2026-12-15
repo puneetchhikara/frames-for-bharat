@@ -1,0 +1,67 @@
+name: Release wallpaper and deploy gallery
+on:
+  workflow_dispatch:
+    inputs:
+      cartridge:
+        description: "Folder ID to release, or 'gallery' to redeploy only"
+        required: true
+        default: gallery
+permissions:
+  contents: read
+concurrency:
+  group: frames-from-bharat-release
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/configure-pages@v5
+      - name: Validate and build
+        run: |
+          npm run build
+          git diff --exit-code -- README.md catalog.json
+          if git ls-files | grep -Ei '\.(zip|psd|png|mp4)$'; then exit 1; fi
+          test -z "$(find _site -iname '*.zip' -print -quit)"
+      - name: Publish a new version to GitHub Releases
+        if: inputs.cartridge != 'gallery'
+        env:
+          ID: ${{ inputs.cartridge }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/package-release.mjs "$ID"
+          tag=$(jq -er --arg id "$ID" '.items[] | select(.id==$id) | .tag' catalog.json)
+          title=$(jq -r --arg id "$ID" '.items[] | select(.id==$id) | .title' catalog.json)
+          notes=$(jq -r --arg id "$ID" '.items[] | select(.id==$id) | .description + "\n\n" + .credits' catalog.json)
+          gh release create "$tag" "dist/$tag.zip" --target "$GITHUB_SHA" --title "$title · $tag" --notes "$notes"
+      - name: Check all published downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.draft==false) | .assets[] | .browser_download_url' > "$RUNNER_TEMP/downloads"
+          while read -r link; do
+            grep -Fxq "$link" "$RUNNER_TEMP/downloads" || { echo "Missing release $link"; exit 1; }
+          done < <(jq -r '.items[].download' catalog.json)
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
