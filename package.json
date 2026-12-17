@@ -4,6 +4,8 @@
   "scripts": {
     "build": "node scripts/build-catalog.mjs",
     "package": "node scripts/package-release.mjs",
-    "start": "node scripts/serve.mjs"
-  }
+    "start": "node scripts/serve.mjs",
+    "test": "npm run build && node scripts/test-setup.mjs"
+  },
+  "type": "module"
 }
