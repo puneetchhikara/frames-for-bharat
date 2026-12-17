@@ -7,7 +7,7 @@ function put(f,b){fs.mkdirSync(out+f.slice(0,f.lastIndexOf('/')+1),{recursive:tr
 const json=JSON.stringify({github,items},null,2)+'\n'
 fs.writeFileSync('catalog.json',json)
 put('catalog.json',json)
-for(const f of ['index.html','media/chandramouli.jpg','shared/mark.svg','shared/overlay.js','shared/archive.css','shared/gallery.js'])put(f,fs.readFileSync(f))
+for(const f of ['index.html','media/chandramouli.jpg','shared/mark.svg','shared/overlay.js','shared/setup.js','shared/archive.css','shared/gallery.js'])put(f,fs.readFileSync(f))
 let readme=`# Frames for Bharat
 
 A numbered collection of interactive live wallpapers inspired by Indian mythology. Each frame is a small web project you can explore in a browser or keep offline.
@@ -18,7 +18,12 @@ A numbered collection of interactive live wallpapers inspired by Indian mytholog
 for(const m of items){
  for(const f of [...m.files,'manifest.json']){
   let data=fs.readFileSync(m.dir+f)
-  if(f===m.entry)data=data.toString().replace('<!-- browser-tools -->','<script src="../../shared/overlay.js"></script>')
+  if(f===m.entry){
+   const html=data.toString()
+   // The scene initializes its own controls synchronously. Detach them in wallpaper mode.
+   put(m.dir+'wallpaper.html',html.replace('<!-- browser-tools -->','<script>document.querySelector("nav")?.remove()</script>'))
+   data=html.replace('<!-- browser-tools -->','<script type="module" src="../../shared/overlay.js"></script>')
+  }
   put(m.dir+f,data)
  }
  const demo=site+m.dir
@@ -30,7 +35,7 @@ for(const m of items){
 
 ${m.description}
 
-**[Live preview](${demo})** · **[Download offline ZIP](${m.download||'RELEASE_PENDING'})**
+**[Live preview](${demo})** · [Clean wallpaper](${demo}wallpaper.html) · **[Download offline ZIP](${m.download||'RELEASE_PENDING'})**
 
 _${m.credits}_
 
@@ -40,7 +45,7 @@ readme+=`## Use a frame
 
 - **Browser** — Open the live preview and choose **Effects**. For offline playback, extract the release ZIP and open \`index.html\`.
 - **Windows** — Drag the release ZIP into [Lively Wallpaper](https://www.rocksdanister.com/lively/) and select it.
-- **macOS (experimental)** — Extract the ZIP and open the local site in [Plash](https://sindresorhus.com/plash). Use Browsing Mode for interaction.
+- **macOS** — Install [Plash](https://sindresorhus.com/plash), open the gallery and choose **macOS → Add to Plash**. You can also paste the clean wallpaper URL into Plash. For offline use, extract the ZIP and add the local site. Native Mac playback is experimental.
 
 Use the numbered ZIP in Releases for a single wallpaper. GitHub’s Source code download contains the repository.
 

@@ -10,7 +10,7 @@ A numbered collection of interactive live wallpapers inspired by Indian mytholog
 
 Snow falls as ash rises around Shiva. Move your pointer to shift the scene, or tune the particles, mist and crescent light.
 
-**[Live preview](https://puneetchhikara.github.io/frames-for-bharat/wallpapers/001-chandramouli/)** · **[Download offline ZIP](https://github.com/puneetchhikara/frames-for-bharat/releases/download/001-chandramouli-v1.0.2/001-chandramouli-v1.0.2.zip)**
+**[Live preview](https://puneetchhikara.github.io/frames-for-bharat/wallpapers/001-chandramouli/)** · [Clean wallpaper](https://puneetchhikara.github.io/frames-for-bharat/wallpapers/001-chandramouli/wallpaper.html) · **[Download offline ZIP](https://github.com/puneetchhikara/frames-for-bharat/releases/download/001-chandramouli-v1.0.2/001-chandramouli-v1.0.2.zip)**
 
 _Artwork created with Midjourney. Animation and controls developed with AI assistance._
 
@@ -18,7 +18,7 @@ _Artwork created with Midjourney. Animation and controls developed with AI assis
 
 - **Browser** — Open the live preview and choose **Effects**. For offline playback, extract the release ZIP and open `index.html`.
 - **Windows** — Drag the release ZIP into [Lively Wallpaper](https://www.rocksdanister.com/lively/) and select it.
-- **macOS (experimental)** — Extract the ZIP and open the local site in [Plash](https://sindresorhus.com/plash). Use Browsing Mode for interaction.
+- **macOS** — Install [Plash](https://sindresorhus.com/plash), open the gallery and choose **macOS → Add to Plash**. You can also paste the clean wallpaper URL into Plash. For offline use, extract the ZIP and add the local site. Native Mac playback is experimental.
 
 Use the numbered ZIP in Releases for a single wallpaper. GitHub’s Source code download contains the repository.
 
