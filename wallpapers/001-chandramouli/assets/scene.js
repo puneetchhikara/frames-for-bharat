@@ -3,6 +3,8 @@ const {sin,cos,PI,exp,pow,min,max,floor}=Math,tau=2*PI
 const opt={snowon:true,ashon:true,speed:100,twelve:false,showdate:true,clock:true,corners:52,graphics:true,pulse:true,light:true,mist:true,motion:true,depth:true,strength:100,front:27,original:false,snow:85,ash:55,city:''}
 const storageKey='chandra8.'+location.pathname
 const miniature=location.search==='?miniature'&&window.frameElement
+// Keep the gallery title settled and the upper right clear for the open button.
+if(miniature)Object.assign(opt,{pulse:false,clock:false,strength:65,speed:65})
 if(!miniature)try{Object.assign(opt,JSON.parse(localStorage.getItem(storageKey)||'{}'))}catch{}
 opt.original=false
 function sync(save=true){
@@ -493,13 +495,17 @@ function backdrop(dx,dy){
  c.drawImage(far,0,2340,4230,28,-margin,2339-py*13,4230+2*margin,75)
 }
 
-let weatherTime=0,last=-100
+let weatherTime=0,last=-100,previewStart
 function frame(ms){
  requestAnimationFrame(frame)
  if(ms-last<1000/fps-.65)return
- weatherTime+=min(100,ms-last)*opt.speed/100000;last=ms
- let t=ms*.001
- px+=((opt.depth?mx*opt.strength/100:0)-px)*.063;py+=((opt.depth?my*opt.strength/100:0)-py)*.063
+ previewStart??=ms
+ const age=(ms-previewStart)*.001
+ const ramp=miniature?min(1,age/.55):1
+ weatherTime+=min(100,ms-last)*opt.speed/100000*ramp;last=ms
+ let t=miniature?age*.7:ms*.001
+ const depth=opt.depth?opt.strength/100*ramp:0
+ px+=(mx*depth-px)*.063;py+=(my*depth-py)*.063
  c.clearRect(l-1,topY-1,r-l+2,bottomY-topY+2)
  if(opt.original)return
  const dx=px*155,dy=py*76
@@ -521,7 +527,7 @@ function frame(ms){
  if(opt.snowon||opt.ashon)air(weatherTime,true)
  if(opt.graphics)graphic(t)
  if(opt.clock)clock()
- if(miniature&&!miniature.classList.contains('playing'))miniature.classList.add('playing')
+ if(miniature&&age===0)miniature.classList.add('playing')
 }
 img.onload=()=>{size();splitScene();prepareDecals();titleEpoch=performance.now()/1000;onresize=size;requestAnimationFrame(frame)}
 img.src=originalSource
