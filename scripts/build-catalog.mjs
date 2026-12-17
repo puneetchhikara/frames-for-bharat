@@ -28,7 +28,8 @@ for(const m of items){
   if(f===m.entry){
    const html=data.toString()
    // The scene initializes its own controls synchronously. Detach them in wallpaper mode.
-   put(m.dir+'wallpaper.html',html.replace('<!-- browser-tools -->','<script>document.querySelector("nav")?.remove()</script>'))
+   const clean=html.replace('<!-- browser-tools -->','<script>document.querySelector("nav")?.remove()</script>')
+   put(m.dir+'wallpaper.html',clean.replace('assets/scene.js"', 'assets/scene.js?v='+version+'"'))
    data=html.replace('<!-- browser-tools -->','<script type="module" src="../../shared/overlay.js?v='+version+'"></script>')
   }
   put(m.dir+f,data)
