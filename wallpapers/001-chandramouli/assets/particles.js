@@ -1,4 +1,4 @@
-// Chandra weather layer. Use draw(ctx, seconds, inFront, settings, view).
+// Chandramouli weather layer. Use draw(ctx, seconds, inFront, settings, view).
 window.ChandraWeather=(()=>{
 const {min,sin,tau=2*Math.PI}=Math
 const ashCount=v=>Math.round(v<=50?v*30:1500+87*(v-50))
