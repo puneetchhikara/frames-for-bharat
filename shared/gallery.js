@@ -1,4 +1,4 @@
-import {setup} from './setup.js'
+import {setup} from './setup.js?v=5381f4cd623c'
 const q=s=>document.querySelector(s), list=q('#list')
 try {
  const {github,items}=await (await fetch('catalog.json')).json()
