@@ -3,6 +3,44 @@
   "items": [
     {
       "schema": 1,
+      "id": "002-vasudeva",
+      "title": "Vasudeva",
+      "series": "Vasudeva",
+      "version": "1.7.2",
+      "entry": "index.html",
+      "preview": "preview.webp",
+      "description": "Vishnu rests among glass worlds as galaxies turn and the Sudarshana Chakra glows above his palm.",
+      "tags": [
+        "Parallax",
+        "Stars",
+        "Galaxies",
+        "Clock"
+      ],
+      "aspect": "16:9",
+      "credits": "Artwork created with Midjourney. Layers prepared with Gemini. Animation and controls developed with AI assistance.",
+      "files": [
+        "index.html",
+        "preview.webp",
+        "project.json",
+        "LivelyInfo.json",
+        "LivelyProperties.json",
+        "assets/detail.webp",
+        "assets/glass.webp",
+        "assets/lord.webp",
+        "assets/orbit.webp",
+        "assets/scene.js",
+        "assets/settings.js",
+        "assets/sky.webp",
+        "assets/vasudeva.webp",
+        "assets/worlds.webp"
+      ],
+      "dir": "wallpapers/002-vasudeva/",
+      "tag": "002-vasudeva-v1.7.2",
+      "zip": "002-vasudeva-v1.7.2.zip",
+      "download": "https://github.com/puneetchhikara/frames-for-bharat/releases/download/002-vasudeva-v1.7.2/002-vasudeva-v1.7.2.zip"
+    },
+    {
+      "schema": 1,
       "id": "001-chandramouli",
       "title": "Chandramouli",
       "series": "Chandramouli",
