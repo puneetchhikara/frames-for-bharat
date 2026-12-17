@@ -1,0 +1,4 @@
+const settings=[
+["space","Celestial sky"],["view","Scene",0,["1 · Panorama","2 · Close-up","3 · Orbit"]],["dark","Dark mode · Kshira Sagara",false],["night","Night depth",84,100],["nightnebula","Night nebula (%)",8,100],["nebula","Nebula opacity (%)",20,100],["galaxy","Spiral galaxies",true],["stars","Stars",150,500],["dust","Stardust",60,150],["front","Dust in front (%)",20,100],
+["layers","Motion & light"],["parallax","Mouse parallax",true],["depth","Parallax strength",100,180],["speed","Motion speed",15,160],["float","Floating figure",true],["bubbles","Drifting glass",true],["halo","Crown mandala",true],["glow","Chakra and lotus",true],
+["display","Details"],["title","Vasudeva title",true],["edges","Edge graphics",true],["clock","Clock and moon",true],["date","Weekday and date",true],["india","India time",false],["twelve","12-hour clock",true],["size","Corner size",85,160],["original","Original artwork",false]]

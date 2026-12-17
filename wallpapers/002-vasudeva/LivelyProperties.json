@@ -1,0 +1,154 @@
+{
+  "view": {
+    "type": "dropdown",
+    "text": "Scene",
+    "value": 0,
+    "items": [
+      "1 · Panorama",
+      "2 · Close-up",
+      "3 · Orbit"
+    ]
+  },
+  "dark": {
+    "type": "checkbox",
+    "text": "Dark mode · Kshira Sagara",
+    "value": false
+  },
+  "night": {
+    "type": "slider",
+    "text": "Night depth",
+    "value": 84,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "nightnebula": {
+    "type": "slider",
+    "text": "Night nebula (%)",
+    "value": 8,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "nebula": {
+    "type": "slider",
+    "text": "Day nebula (%)",
+    "value": 20,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "galaxy": {
+    "type": "checkbox",
+    "text": "Spiral galaxies",
+    "value": true
+  },
+  "stars": {
+    "type": "slider",
+    "text": "Stars",
+    "value": 150,
+    "min": 0,
+    "max": 500,
+    "step": 1
+  },
+  "dust": {
+    "type": "slider",
+    "text": "Stardust",
+    "value": 60,
+    "min": 0,
+    "max": 150,
+    "step": 1
+  },
+  "front": {
+    "type": "slider",
+    "text": "Dust in front (%)",
+    "value": 20,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "parallax": {
+    "type": "checkbox",
+    "text": "Mouse parallax",
+    "value": true
+  },
+  "depth": {
+    "type": "slider",
+    "text": "Parallax strength",
+    "value": 100,
+    "min": 0,
+    "max": 180,
+    "step": 1
+  },
+  "speed": {
+    "type": "slider",
+    "text": "Motion speed",
+    "value": 15,
+    "min": 0,
+    "max": 160,
+    "step": 1
+  },
+  "float": {
+    "type": "checkbox",
+    "text": "Floating figure",
+    "value": true
+  },
+  "bubbles": {
+    "type": "checkbox",
+    "text": "Drifting glass",
+    "value": true
+  },
+  "halo": {
+    "type": "checkbox",
+    "text": "Crown mandala",
+    "value": true
+  },
+  "glow": {
+    "type": "checkbox",
+    "text": "Chakra and lotus",
+    "value": true
+  },
+  "title": {
+    "type": "checkbox",
+    "text": "Vasudeva title",
+    "value": true
+  },
+  "edges": {
+    "type": "checkbox",
+    "text": "Edge graphics",
+    "value": true
+  },
+  "clock": {
+    "type": "checkbox",
+    "text": "Clock and moon",
+    "value": true
+  },
+  "date": {
+    "type": "checkbox",
+    "text": "Weekday and date",
+    "value": true
+  },
+  "india": {
+    "type": "checkbox",
+    "text": "India time",
+    "value": false
+  },
+  "twelve": {
+    "type": "checkbox",
+    "text": "12-hour clock",
+    "value": true
+  },
+  "size": {
+    "type": "slider",
+    "text": "Corner size",
+    "value": 85,
+    "min": 0,
+    "max": 160,
+    "step": 1
+  },
+  "original": {
+    "type": "checkbox",
+    "text": "Original artwork",
+    "value": false
+  }
+}

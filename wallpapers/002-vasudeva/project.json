@@ -1,0 +1,267 @@
+{
+  "title": "Frames for Bharat · 002 / Vasudeva",
+  "type": "web",
+  "file": "index.html",
+  "preview": "preview.webp",
+  "general": {
+    "properties": {
+      "space": {
+        "type": "group",
+        "text": "Celestial sky",
+        "index": 0,
+        "order": 100,
+        "value": ""
+      },
+      "view": {
+        "type": "combo",
+        "text": "Scene",
+        "value": 0,
+        "index": 1,
+        "order": 101,
+        "group": "space",
+        "options": [
+          {
+            "label": "1 · Panorama",
+            "value": 0
+          },
+          {
+            "label": "2 · Close-up",
+            "value": 1
+          },
+          {
+            "label": "3 · Orbit",
+            "value": 2
+          }
+        ]
+      },
+      "dark": {
+        "type": "bool",
+        "text": "Dark mode · Kshira Sagara",
+        "index": 2,
+        "order": 102,
+        "value": false,
+        "group": "space"
+      },
+      "night": {
+        "type": "slider",
+        "text": "Night depth",
+        "index": 3,
+        "order": 103,
+        "value": 84,
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "group": "space",
+        "condition": "dark.value == true"
+      },
+      "nightnebula": {
+        "type": "slider",
+        "text": "Night nebula (%)",
+        "index": 4,
+        "order": 104,
+        "value": 8,
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "group": "space",
+        "condition": "dark.value == true"
+      },
+      "nebula": {
+        "type": "slider",
+        "text": "Nebula opacity (%)",
+        "index": 5,
+        "order": 105,
+        "value": 20,
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "group": "space",
+        "condition": "dark.value == false"
+      },
+      "galaxy": {
+        "type": "bool",
+        "text": "Spiral galaxies",
+        "index": 6,
+        "order": 106,
+        "value": true,
+        "group": "space"
+      },
+      "stars": {
+        "type": "slider",
+        "text": "Stars",
+        "index": 7,
+        "order": 107,
+        "value": 150,
+        "min": 0,
+        "max": 500,
+        "step": 1,
+        "group": "space"
+      },
+      "dust": {
+        "type": "slider",
+        "text": "Stardust",
+        "index": 8,
+        "order": 108,
+        "value": 60,
+        "min": 0,
+        "max": 150,
+        "step": 1,
+        "group": "space"
+      },
+      "front": {
+        "type": "slider",
+        "text": "Dust in front (%)",
+        "index": 9,
+        "order": 109,
+        "value": 20,
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "group": "space"
+      },
+      "layers": {
+        "type": "group",
+        "text": "Motion & light",
+        "index": 10,
+        "order": 110,
+        "value": ""
+      },
+      "parallax": {
+        "type": "bool",
+        "text": "Mouse parallax",
+        "index": 11,
+        "order": 111,
+        "value": true,
+        "group": "layers"
+      },
+      "depth": {
+        "type": "slider",
+        "text": "Parallax strength",
+        "index": 12,
+        "order": 112,
+        "value": 100,
+        "min": 0,
+        "max": 180,
+        "step": 1,
+        "group": "layers"
+      },
+      "speed": {
+        "type": "slider",
+        "text": "Motion speed",
+        "index": 13,
+        "order": 113,
+        "value": 15,
+        "min": 0,
+        "max": 160,
+        "step": 1,
+        "group": "layers"
+      },
+      "float": {
+        "type": "bool",
+        "text": "Floating figure",
+        "index": 14,
+        "order": 114,
+        "value": true,
+        "group": "layers"
+      },
+      "bubbles": {
+        "type": "bool",
+        "text": "Drifting glass",
+        "index": 15,
+        "order": 115,
+        "value": true,
+        "group": "layers"
+      },
+      "halo": {
+        "type": "bool",
+        "text": "Crown mandala",
+        "index": 16,
+        "order": 116,
+        "value": true,
+        "group": "layers"
+      },
+      "glow": {
+        "type": "bool",
+        "text": "Chakra and lotus",
+        "index": 17,
+        "order": 117,
+        "value": true,
+        "group": "layers"
+      },
+      "display": {
+        "type": "group",
+        "text": "Details",
+        "index": 18,
+        "order": 118,
+        "value": ""
+      },
+      "title": {
+        "type": "bool",
+        "text": "Vasudeva title",
+        "index": 19,
+        "order": 119,
+        "value": true,
+        "group": "display"
+      },
+      "edges": {
+        "type": "bool",
+        "text": "Edge graphics",
+        "index": 20,
+        "order": 120,
+        "value": true,
+        "group": "display"
+      },
+      "clock": {
+        "type": "bool",
+        "text": "Clock and moon",
+        "index": 21,
+        "order": 121,
+        "value": true,
+        "group": "display"
+      },
+      "date": {
+        "type": "bool",
+        "text": "Weekday and date",
+        "index": 22,
+        "order": 122,
+        "value": true,
+        "group": "display"
+      },
+      "india": {
+        "type": "bool",
+        "text": "India time",
+        "index": 23,
+        "order": 123,
+        "value": false,
+        "group": "display"
+      },
+      "twelve": {
+        "type": "bool",
+        "text": "12-hour clock",
+        "index": 24,
+        "order": 124,
+        "value": true,
+        "group": "display"
+      },
+      "size": {
+        "type": "slider",
+        "text": "Corner size",
+        "index": 25,
+        "order": 125,
+        "value": 85,
+        "min": 0,
+        "max": 160,
+        "step": 1,
+        "group": "display"
+      },
+      "original": {
+        "type": "bool",
+        "text": "Original artwork",
+        "index": 26,
+        "order": 126,
+        "value": false,
+        "group": "display"
+      }
+    }
+  }
+}
