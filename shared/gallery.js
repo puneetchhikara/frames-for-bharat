@@ -1,4 +1,4 @@
-import {setup} from './setup.js?v=703f768977d7'
+import {setup} from './setup.js?v=1313f1598b86'
 const q=s=>document.querySelector(s), list=q('#list')
 const motion=matchMedia('(prefers-reduced-motion: no-preference)')
 let active=null
@@ -9,8 +9,10 @@ function stopPreview(){
  const {frame}=active
  active=null
  if(!frame)return
- frame.classList.remove('playing')
- setTimeout(()=>frame.remove(),180)
+ frame.classList.add('leaving')
+ const w=frame.contentWindow
+ w.dispatchEvent(new w.MouseEvent('mousemove',{clientX:w.innerWidth/2,clientY:w.innerHeight/2}))
+ setTimeout(()=>frame.remove(),420)
 }
 function hoverPreview(link,dir){
  let origin
@@ -85,7 +87,7 @@ try {
   if(!results.length)list.textContent='No matches. Try a different title or effect.'
   for(const m of results){
    const card=q('template').content.cloneNode(true), el=s=>card.querySelector(s)
-   el('img').src=m.dir+m.preview
+   el('img').src=m.dir+m.preview+new URL(import.meta.url).search
    el('img').alt='Preview '+m.title
    el('.live').href=el('.art').href=m.dir+m.entry
    hoverPreview(el('.art'),m.dir)

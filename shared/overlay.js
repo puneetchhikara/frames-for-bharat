@@ -1,4 +1,4 @@
-import {setup} from './setup.js?v=703f768977d7'
+import {setup} from './setup.js?v=1313f1598b86'
 (async()=>{
  if(window!==top||!/^https?:$/.test(location.protocol))return
  const {items}=await (await fetch('../../catalog.json')).json()
