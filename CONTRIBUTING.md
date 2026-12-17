@@ -1,4 +1,4 @@
-# Running the archive
+# Running Chandramouli
 
 Use Node 22+ and Python 3.10+ with no additional dependencies. Run `npm start` in this folder. Open http://127.0.0.1:8641/ to test the gallery and the local development download. Restart after edits. Only the local development server exposes /local-zip/. GitHub Pages receives only _site/.
 

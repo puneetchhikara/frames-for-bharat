@@ -8,7 +8,7 @@ const json=JSON.stringify({github,items},null,2)+'\n'
 fs.writeFileSync('catalog.json',json)
 put('catalog.json',json)
 for(const f of ['index.html','media/chandra.jpg','shared/mark.svg','shared/overlay.js','shared/archive.css','shared/gallery.js'])put(f,fs.readFileSync(f))
-let readme=`# Frames from Bharat
+let readme=`# Chandramouli
 
 A numbered collection of interactive live wallpapers inspired by Indian mythology. Each frame is a small web project you can explore in a browser or keep offline.
 

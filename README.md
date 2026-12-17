@@ -1,16 +1,16 @@
-# Frames from Bharat
+# Chandramouli
 
 A numbered collection of interactive live wallpapers inspired by Indian mythology. Each frame is a small web project you can explore in a browser or keep offline.
 
-**[Open the gallery](https://puneetchhikara.github.io/frames-from-bharat/)** · [All releases](https://github.com/puneetchhikara/frames-from-bharat/releases)
+**[Open the gallery](https://puneetchhikara.github.io/chandramouli/)** · [All releases](https://github.com/puneetchhikara/chandramouli/releases)
 
 ## 001 / Chandra
 
-[![Chandra live wallpaper](media/001-chandra.gif)](https://puneetchhikara.github.io/frames-from-bharat/wallpapers/001-chandra/)
+[![Chandra live wallpaper](media/001-chandra.gif)](https://puneetchhikara.github.io/chandramouli/wallpapers/001-chandra/)
 
 Snow falls as ash rises around Shiva. Move your pointer to shift the scene, or tune the particles, mist and crescent light.
 
-**[Live preview](https://puneetchhikara.github.io/frames-from-bharat/wallpapers/001-chandra/)** · **[Download offline ZIP](https://github.com/puneetchhikara/frames-from-bharat/releases/download/001-chandra-v1.0.0/001-chandra-v1.0.0.zip)**
+**[Live preview](https://puneetchhikara.github.io/chandramouli/wallpapers/001-chandra/)** · **[Download offline ZIP](https://github.com/puneetchhikara/chandramouli/releases/download/001-chandra-v1.0.1/001-chandra-v1.0.1.zip)**
 
 _Artwork created with Midjourney. Animation and controls developed with AI assistance._
 

@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: frames-from-bharat-release
+  group: chandramouli-release
   cancel-in-progress: false
 jobs:
   build:

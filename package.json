@@ -1,5 +1,5 @@
 {
-  "name": "frames-from-bharat",
+  "name": "chandramouli",
   "private": true,
   "scripts": {
     "build": "node scripts/build-catalog.mjs",
