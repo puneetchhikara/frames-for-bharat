@@ -28,7 +28,9 @@ function set(k,v){
 }
 function apply(obj){for(const k in defaults)set(k,obj[k]??defaults[k])}
 apply(defaults)
-try{const saved=localStorage.getItem('vasudeva.4');if(saved)apply(JSON.parse(saved))
+const miniature=location.search==='?miniature'&&window.frameElement
+if(miniature)apply({speed:65,depth:135})
+else try{const saved=localStorage.getItem('vasudeva.4');if(saved)apply(JSON.parse(saved))
  else{
   const previous=localStorage.getItem('vasudeva.3')||localStorage.getItem('vasudeva.2')
   if(previous)apply({...JSON.parse(previous),view:defaults.view,dark:defaults.dark,speed:defaults.speed,original:false})
@@ -432,9 +434,13 @@ function frame(now){
   c.drawImage(original,W>2944*k?W-2944*k:(W-2944*k)*.78,(H-1648*k)*.60,2944*k,1648*k)
  }else{scene(time);corners(time)}
 }
-Promise.all(['lord','worlds','glass','sky','vasudeva','detail','orbit'].map(async name=>{
+const layers=['lord','worlds','glass','sky']
+if(!miniature)layers.push('vasudeva','detail','orbit')
+Promise.all(layers.map(async name=>{
  return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src='assets/'+name+'.webp'})
 })).then(images=>{
- [lord,worlds,glass,sky,original]=images;portrait=preparePortrait(images[5]);orbitWorlds=images[6]
+ [lord,worlds,glass,sky,original]=images
+ if(!miniature){portrait=preparePortrait(images[5]);orbitWorlds=images[6]}
  clouds=cloud();disk=spiral();while(stars.length<8000)stars.push(star());frame(performance.now()+40)
+ if(miniature)miniature.classList.add('playing')
 })

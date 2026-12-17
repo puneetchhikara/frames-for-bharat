@@ -1,5 +1,67 @@
-import {setup} from './setup.js?v=5381f4cd623c'
+import {setup} from './setup.js?v=703f768977d7'
 const q=s=>document.querySelector(s), list=q('#list')
+const motion=matchMedia('(prefers-reduced-motion: no-preference)')
+let active=null
+function stopPreview(){
+ if(!active)return
+ clearTimeout(active.timer)
+ clearTimeout(active.idle)
+ const {frame}=active
+ active=null
+ if(!frame)return
+ frame.classList.remove('playing')
+ setTimeout(()=>frame.remove(),180)
+}
+function hoverPreview(link,dir){
+ let origin
+ function move(e){
+  if(!origin)return
+  if(active?.link!==link){
+   // With reduced motion, require deliberate movement and rest when it stops.
+   if(!motion.matches&&Math.hypot(e.clientX-origin.x,e.clientY-origin.y)<10)return
+   start()
+  }
+  if(!motion.matches){
+   clearTimeout(active.idle)
+   active.idle=setTimeout(stopPreview,4000)
+   origin={x:e.clientX,y:e.clientY}
+  }
+  const rect=link.getBoundingClientRect()
+  active.point={clientX:e.clientX-rect.left,clientY:e.clientY-rect.top}
+  forward(active)
+ }
+ function forward(state){
+  const w=state.frame?.contentWindow
+  if(!w)return
+  w.dispatchEvent(new w.PointerEvent('pointermove',state.point))
+  w.dispatchEvent(new w.MouseEvent('mousemove',state.point))
+ }
+ link.onpointerenter=e=>{
+  if(e.pointerType==='touch'||navigator.connection?.saveData)return
+  stopPreview()
+  origin={x:e.clientX,y:e.clientY}
+  move(e)
+ }
+ function start(){
+  stopPreview()
+  const state=active={link}
+  // Ignore brief passes while moving between cards.
+  state.timer=setTimeout(()=>{
+   const frame=state.frame=document.createElement('iframe')
+   frame.className='miniature'
+   frame.tabIndex=-1
+   frame.setAttribute('aria-hidden','true')
+   frame.src=dir+'wallpaper.html?miniature'
+   frame.onload=()=>{if(active===state)forward(state)}
+   link.append(frame)
+  },160)
+ }
+ link.onpointermove=move
+ link.onpointercancel=link.onpointerleave=()=>{origin=null;if(active?.link===link)stopPreview()}
+}
+motion.addEventListener('change',stopPreview)
+document.addEventListener('visibilitychange',stopPreview)
+window.addEventListener('pagehide',stopPreview)
 try {
  const {github,items}=await (await fetch('catalog.json')).json()
  if(github){q('#git').hidden=false;q('#git').href=github}
@@ -15,6 +77,7 @@ try {
  const search=q('input')
  search.hidden=items.length<2
  function render(){
+  stopPreview()
   list.replaceChildren()
   const results=items.filter(m=>[m.title,m.id,...m.tags].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))
   q('#count').textContent='/ '+String(results.length).padStart(3,'0')
@@ -25,6 +88,7 @@ try {
    el('img').src=m.dir+m.preview
    el('img').alt='Preview '+m.title
    el('.live').href=el('.art').href=m.dir+m.entry
+   hoverPreview(el('.art'),m.dir)
    el('.num').textContent=m.id.slice(0,3)+'  /  '+m.aspect
    el('h2').textContent=m.title
    el('p').textContent=m.description

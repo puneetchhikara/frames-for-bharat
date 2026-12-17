@@ -2,7 +2,8 @@ const [base,overlay]=document.querySelectorAll('canvas'),b=base.getContext('2d')
 const {sin,cos,PI,exp,pow,min,max,floor}=Math,tau=2*PI
 const opt={snowon:true,ashon:true,speed:100,twelve:false,showdate:true,clock:true,corners:52,graphics:true,pulse:true,light:true,mist:true,motion:true,depth:true,strength:100,front:27,original:false,snow:85,ash:55,city:''}
 const storageKey='chandra8.'+location.pathname
-try{Object.assign(opt,JSON.parse(localStorage.getItem(storageKey)||'{}'))}catch{}
+const miniature=location.search==='?miniature'&&window.frameElement
+if(!miniature)try{Object.assign(opt,JSON.parse(localStorage.getItem(storageKey)||'{}'))}catch{}
 opt.original=false
 function sync(save=true){
  for(let el of nav.querySelectorAll('[data-key]'))el.setAttribute('aria-pressed',opt[el.dataset.key])
@@ -520,6 +521,7 @@ function frame(ms){
  if(opt.snowon||opt.ashon)air(weatherTime,true)
  if(opt.graphics)graphic(t)
  if(opt.clock)clock()
+ if(miniature&&!miniature.classList.contains('playing'))miniature.classList.add('playing')
 }
 img.onload=()=>{size();splitScene();prepareDecals();titleEpoch=performance.now()/1000;onresize=size;requestAnimationFrame(frame)}
 img.src=originalSource
