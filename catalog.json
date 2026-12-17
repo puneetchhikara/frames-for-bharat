@@ -1,11 +1,12 @@
 {
-  "github": "https://github.com/puneetchhikara/frames-from-bharat",
+  "github": "https://github.com/puneetchhikara/chandramouli",
   "items": [
     {
       "schema": 1,
       "id": "001-chandra",
       "title": "Chandra",
-      "version": "1.0.0",
+      "series": "Chandramouli",
+      "version": "1.0.1",
       "entry": "index.html",
       "preview": "preview.webp",
       "description": "Snow falls as ash rises around Shiva. Move your pointer to shift the scene, or tune the particles, mist and crescent light.",
@@ -29,9 +30,9 @@
       ],
       "inlineImage": "assets/chandra.webp",
       "dir": "wallpapers/001-chandra/",
-      "tag": "001-chandra-v1.0.0",
-      "zip": "001-chandra-v1.0.0.zip",
-      "download": "https://github.com/puneetchhikara/frames-from-bharat/releases/download/001-chandra-v1.0.0/001-chandra-v1.0.0.zip"
+      "tag": "001-chandra-v1.0.1",
+      "zip": "001-chandra-v1.0.1.zip",
+      "download": "https://github.com/puneetchhikara/chandramouli/releases/download/001-chandra-v1.0.1/001-chandra-v1.0.1.zip"
     }
   ]
 }
