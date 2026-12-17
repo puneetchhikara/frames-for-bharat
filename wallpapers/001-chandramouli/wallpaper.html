@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Frames for Bharat · 001 / Chandramouli · Shiva</title>
+<meta property="og:title" content="Frames for Bharat · 001 / Chandramouli">
+<meta property="og:description" content="Move your pointer through a scene of Shiva in drifting snow and ash.">
+<meta property="og:image" content="https://puneetchhikara.github.io/frames-for-bharat/media/chandramouli.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+body{margin:0;background:#252a2b;overflow:hidden;font:14px Segoe UI,sans-serif;color:#efece2}canvas{position:absolute;width:100%;height:100%}
+nav{position:fixed;bottom:4%;left:50%;transform:translateX(-50%);background:#131718f5;border:1px solid #ffffff32;box-shadow:0 8px 34px #0004;border-radius:14px;padding:12px 16px;width:max-content;max-width:93vw;max-height:82vh;overflow:auto;box-sizing:border-box}
+section{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
+section+section{margin-top:10px;border-top:1px solid #ffffff21;padding-top:10px}
+button,input{font:inherit;color:inherit;background:#ffffff0b;border:0;border-radius:7px;padding:7px 11px}button{cursor:pointer}
+button:hover{background:#ffffff25}button[aria-pressed=true]{background:#e6dec9;color:#171916}
+label{display:flex;align-items:center;gap:8px;margin:0 7px}input[type=range]{width:115px;accent-color:#f1d2a5;padding:0}output{font:13px monospace;width:4ch}
+#city{width:135px}#tip{text-align:center;color:#bfc5c6;margin-top:10px;font-size:12px}
+nav{z-index:2;max-height:72vh;overflow:auto}section{flex-wrap:wrap}input[type=range]{max-width:24vw}</style>
+<canvas></canvas><canvas></canvas>
+<nav hidden>
+<section><button data-key="snowon">Snow</button><button data-key="ashon">Ash</button><button id="clear">Clear</button>
+<label>Snow <input type="range" id="snow" min="0" max="300" step="5"><output></output></label>
+<label>Ash <input type="range" id="ash" min="0" max="100" step="1"><output></output></label>
+<label>City <input id="city" maxlength="22" placeholder="Local time zone"></label></section>
+<section><button data-key="clock">Clock &amp; moon</button><button data-key="graphics">Edge graphics</button><button data-key="light">Crescent &amp; gold</button><button data-key="mist">Ground mist</button><button data-key="motion">Hair, cloth &amp; snake</button><button data-key="depth">Parallax</button><button data-key="original">Original</button><button id="hide">Hide · H</button></section>
+<section><button data-key="twelve">12-hour</button><button data-key="showdate">Date</button><label>Speed <input type="range" id="speed" min="0" max="200" step="5"><output></output></label><label>Parallax strength <input type="range" id="strength" min="0" max="180" step="5"><output></output></label><label>Particles in front <input type="range" id="front" min="0" max="100" step="1"><output></output></label></section><section><label>Title &amp; clock size <input type="range" id="corners" min="40" max="115" step="1"><output></output></label><button data-key="pulse">SHIVA animation</button><button id="replay">Replay title ↻</button></section><div id="tip">Click the upper-left corner to reopen settings. Changes are saved on this device.</div>
+</nav>
+<script src="assets/source.js"></script><script src="assets/city.js"></script><script src="assets/particles.js"></script><script src="assets/scene.js"></script>
+
+
+<script>document.querySelector("nav")?.remove()</script>

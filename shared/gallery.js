@@ -1,7 +1,17 @@
+import {setup} from './setup.js'
 const q=s=>document.querySelector(s), list=q('#list')
 try {
  const {github,items}=await (await fetch('catalog.json')).json()
  if(github){q('#git').hidden=false;q('#git').href=github}
+ const chooser=q('#choice select')
+ items.forEach((m,i)=>chooser.add(new Option(m.title,i)))
+ q('#choice').hidden=items.length<2
+ chooser.onchange=()=>{
+   const host=document.createElement('div')
+   q('#platform').replaceChildren(host)
+   setup(host,items[chooser.selectedIndex],new URL('./',location.href))
+ }
+ if(items.length)chooser.onchange()
  const search=q('input')
  search.hidden=items.length<2
  function render(){
