@@ -240,7 +240,7 @@ function signature(left,y,t){
  cut(x-12,-21,23,3,red,signal)
  cut(x,-15,2,9,ivory,signal)
  }
- c.save();c.font='500 32px Bahnschrift, Segoe UI, sans-serif';c.letterSpacing='5px';c.fillStyle=ivory;c.globalAlpha=.92;c.fillText('01   /   CHANDRA',0,149,361);c.restore()
+ c.save();c.font='500 32px Bahnschrift, Segoe UI, sans-serif';c.letterSpacing='5px';c.fillStyle=ivory;c.globalAlpha=.92;c.fillText('001 / CHANDRAMOULI',0,149,361);c.restore()
  for(let i=0;i<7;i++)cut(391+i*12,124,i%3===0?5:2,16,ivory,.26+.55*(.5+.5*cos(t*1.6-i*.9)))
  c.restore()
 }
@@ -333,7 +333,7 @@ function inscriptions(dx,dy,t){
  const scan=580+370*(.5+.5*sin(.32*t))
  line(2370,scan,2816,scan,ivory,.16)
  c.globalAlpha=1;glow(2610,scan,'220,237,239',196,.071,.24)
- text('CHANDRA   /   SHIVA   +   01   /   108',1268,1487,11,1.95,ivory,.52)
+ text('CHANDRAMOULI   /   SHIVA   +   01   /   108',1268,1487,11,1.95,ivory,.52)
  text('KAILASH   /   MAHADEVA     01  /  108',1268,1512,10,2,ivory,.43)
  c.restore()
  c.save();c.translate(-px*30,-py*13)
