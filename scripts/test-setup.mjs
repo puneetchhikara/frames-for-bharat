@@ -12,7 +12,7 @@ for(const item of JSON.parse(fs.readFileSync('_site/catalog.json')).items){
   const clean=read('wallpaper.html')
   assert.doesNotMatch(clean,/shared\/overlay|shared\/setup/)
   assert.match(clean,/querySelector\("nav"\)\?\.remove/)
-  assert.match(read(item.entry),/type="module" src="..\/..\/shared\/overlay.js"/)
+  assert.match(read(item.entry),/type="module" src="..\/..\/shared\/overlay.js\?v=[a-f0-9]+"/)
   const url='https://example.org/repo/'+item.dir+'wallpaper.html'
   const link=new URL(plashLink(url,item.title+' & more'))
   assert.equal(link.protocol,'plash:')
